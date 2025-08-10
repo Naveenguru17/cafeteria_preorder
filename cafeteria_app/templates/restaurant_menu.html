@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ restaurant.name }} - Menu</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f7f7f7; margin: 0; padding: 0; }
+        header { background: #4caf50; color: white; padding: 15px; text-align: center; font-size: 24px; }
+        .top-links { text-align: right; padding: 10px; background: #eee; }
+        .top-links a { color: #4caf50; text-decoration: none; font-weight: bold; margin-left: 10px; }
+        .container { max-width: 900px; margin: auto; padding: 20px; background: white; margin-top: 20px; border-radius: 8px; }
+        h2 { color: #4caf50; border-bottom: 2px solid #eee; padding-bottom: 5px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
+        table, th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        th { background: #f4f4f4; }
+        input[type=number] { width: 60px; padding: 5px; text-align: center; }
+        .btn {
+            background: #4caf50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn:hover { background: #45a049; }
+    </style>
+</head>
+<body>
+<header>{{ restaurant.name }} - Menu</header>
+
+<div class="top-links">
+    <a href="{{ url_for('view_cart', username=username) }}">🛒 View Cart</a>
+    <a href="{{ url_for('restaurants_list', username=username) }}">← Back to Restaurants</a>
+</div>
+
+<div class="container">
+    <form method="POST">
+        {% for category, items in restaurant.menu.items() %}
+        <h2>{{ category }}</h2>
+        {% if items %}
+        <table>
+            <tr>
+                <th>Item</th>
+                <th>Price (₹)</th>
+                <th>Calories</th>
+                <th>Protein</th>
+                <th>Fat</th>
+                <th>Available</th>
+                <th>Quantity</th>
+            </tr>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.price }}</td>
+                <td>{{ item.nutrients.calories }}</td>
+                <td>{{ item.nutrients.protein }}</td>
+                <td>{{ item.nutrients.fat }}</td>
+                <td>{{ "Yes" if item.available else "No" }}</td>
+                <td>
+                    {% if item.available %}
+                        <input type="number" name="{{ category }}_{{ loop.index0 }}_qty" value="0" min="0">
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>No items available in this category.</p>
+        {% endif %}
+        {% endfor %}
+        <button type="submit" class="btn">Add to Cart</button>
+    </form>
+</div>
+</body>
+</html>

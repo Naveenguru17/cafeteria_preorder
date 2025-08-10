@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f7f7f7; }
+        .container { max-width: 900px; margin: auto; padding: 20px; background: white; margin-top: 20px; border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: center; }
+        th { background: #f4f4f4; }
+        .btn { padding: 8px 12px; background: #4caf50; color: white; border: none; border-radius: 5px; text-decoration: none; }
+        .btn:hover { background: #45a049; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>My Orders</h1>
+    {% if orders %}
+    <table>
+        <tr>
+            <th>Order ID</th>
+            <th>Restaurant</th>
+            <th>Status</th>
+            <th>Time</th>
+            <th>Action</th>
+        </tr>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.order_id }}</td>
+            <td>{{ order.restaurant_name }}</td>
+            <td>{{ order.status }}</td>
+            <td>{{ order.timestamp }}</td>
+            <td>
+                <a class="btn" href="{{ url_for('view_order', order_id=order.order_id) }}">View Details</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No orders found.</p>
+    {% endif %}
+</div>
+</body>
+</html>

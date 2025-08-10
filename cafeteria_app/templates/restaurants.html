@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Restaurants</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f7f7f7; margin: 0; padding: 0; }
+        header { background: #4caf50; color: white; padding: 15px; text-align: center; font-size: 24px; }
+        .container { max-width: 1100px; margin: auto; padding: 20px; }
+        .grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+        .card {
+            background: white;
+            width: 300px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: center;
+        }
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+        .card h3 { margin: 10px 0; }
+        .card p { padding: 0 10px; color: #555; }
+        .btn {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 8px 15px;
+            margin: 10px 0;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .btn:hover { background: #45a049; }
+    </style>
+</head>
+<body>
+<header>Welcome {{ username }} - Restaurants</header>
+<div class="container">
+    <div class="grid">
+        {% for restaurant in restaurants %}
+        <div class="card">
+            <img src="{{ restaurant.image or 'https://via.placeholder.com/300x200' }}" alt="{{ restaurant.name }}">
+            <h3>{{ restaurant.name }}</h3>
+            <p>{{ restaurant.description }}</p>
+            <a class="btn" href="{{ url_for('restaurant_menu', restaurant_id=restaurant.id, username=username) }}">View Menu</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+    "user1": [
+        {
+            "restaurant_id": 1,
+            "name": "Breakfast Item 2",
+            "price": 108,
+            "quantity": 3
+        },
+        {
+            "restaurant_id": 1,
+            "name": "Breakfast Item 9",
+            "price": 150,
+            "quantity": 3
+        },
+        {
+            "restaurant_id": 1,
+            "name": "Breakfast Item 7",
+            "price": 149,
+            "quantity": 2
+        },
+        {
+            "restaurant_id": 1,
+            "name": "Breakfast Item 5",
+            "price": 48,
+            "quantity": 1
+        }
+    ]
+}

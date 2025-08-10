@@ -1,0 +1,217 @@
+[
+    {
+        "username": "admin1",
+        "password": "admin1",
+        "role": "admin",
+        "restaurant_id": 1
+    },
+    {
+        "username": "admin2",
+        "password": "admin2",
+        "role": "admin",
+        "restaurant_id": 2
+    },
+    {
+        "username": "admin3",
+        "password": "admin3",
+        "role": "admin",
+        "restaurant_id": 3
+    },
+    {
+        "username": "admin4",
+        "password": "admin4",
+        "role": "admin",
+        "restaurant_id": 4
+    },
+    {
+        "username": "admin5",
+        "password": "admin5",
+        "role": "admin",
+        "restaurant_id": 5
+    },
+    {
+        "username": "admin6",
+        "password": "admin6",
+        "role": "admin",
+        "restaurant_id": 6
+    },
+    {
+        "username": "admin7",
+        "password": "admin7",
+        "role": "admin",
+        "restaurant_id": 7
+    },
+    {
+        "username": "admin8",
+        "password": "admin8",
+        "role": "admin",
+        "restaurant_id": 8
+    },
+    {
+        "username": "admin9",
+        "password": "admin9",
+        "role": "admin",
+        "restaurant_id": 9
+    },
+    {
+        "username": "admin10",
+        "password": "admin10",
+        "role": "admin",
+        "restaurant_id": 10
+    },
+    {
+        "username": "admin11",
+        "password": "admin11",
+        "role": "admin",
+        "restaurant_id": 11
+    },
+    {
+        "username": "admin12",
+        "password": "admin12",
+        "role": "admin",
+        "restaurant_id": 12
+    },
+    {
+        "username": "admin13",
+        "password": "admin13",
+        "role": "admin",
+        "restaurant_id": 13
+    },
+    {
+        "username": "admin14",
+        "password": "admin14",
+        "role": "admin",
+        "restaurant_id": 14
+    },
+    {
+        "username": "admin15",
+        "password": "admin15",
+        "role": "admin",
+        "restaurant_id": 15
+    },
+    {
+        "username": "admin16",
+        "password": "admin16",
+        "role": "admin",
+        "restaurant_id": 16
+    },
+    {
+        "username": "admin17",
+        "password": "admin17",
+        "role": "admin",
+        "restaurant_id": 17
+    },
+    {
+        "username": "admin18",
+        "password": "admin18",
+        "role": "admin",
+        "restaurant_id": 18
+    },
+    {
+        "username": "admin19",
+        "password": "admin19",
+        "role": "admin",
+        "restaurant_id": 19
+    },
+    {
+        "username": "admin20",
+        "password": "admin20",
+        "role": "admin",
+        "restaurant_id": 20
+    },
+    {
+        "username": "admin21",
+        "password": "admin21",
+        "role": "admin",
+        "restaurant_id": 21
+    },
+    {
+        "username": "admin22",
+        "password": "admin22",
+        "role": "admin",
+        "restaurant_id": 22
+    },
+    {
+        "username": "admin23",
+        "password": "admin23",
+        "role": "admin",
+        "restaurant_id": 23
+    },
+    {
+        "username": "admin24",
+        "password": "admin24",
+        "role": "admin",
+        "restaurant_id": 24
+    },
+    {
+        "username": "admin25",
+        "password": "admin25",
+        "role": "admin",
+        "restaurant_id": 25
+    },
+    {
+        "username": "admin26",
+        "password": "admin26",
+        "role": "admin",
+        "restaurant_id": 26
+    },
+    {
+        "username": "admin27",
+        "password": "admin27",
+        "role": "admin",
+        "restaurant_id": 27
+    },
+    {
+        "username": "admin28",
+        "password": "admin28",
+        "role": "admin",
+        "restaurant_id": 28
+    },
+    {
+        "username": "admin29",
+        "password": "admin29",
+        "role": "admin",
+        "restaurant_id": 29
+    },
+    {
+        "username": "admin30",
+        "password": "admin30",
+        "role": "admin",
+        "restaurant_id": 30
+    },
+    {
+        "username": "admin31",
+        "password": "admin31",
+        "role": "admin",
+        "restaurant_id": 31
+    },
+    {
+        "username": "admin32",
+        "password": "admin32",
+        "role": "admin",
+        "restaurant_id": 32
+    },
+    {
+        "username": "admin33",
+        "password": "admin33",
+        "role": "admin",
+        "restaurant_id": 33
+    },
+    {
+        "username": "admin34",
+        "password": "admin34",
+        "role": "admin",
+        "restaurant_id": 34
+    },
+    {
+        "username": "admin35",
+        "password": "admin35",
+        "role": "admin",
+        "restaurant_id": 35
+    },
+    {
+        "username": "user1",
+        "password": "user1",
+        "role": "user"
+    }
+]

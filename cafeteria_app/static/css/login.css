@@ -1,0 +1,126 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+
+    /* Background image with overlay */
+    background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4') center/cover no-repeat;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255, 248, 235, 0.85); /* warm beige overlay */
+    backdrop-filter: blur(3px);
+}
+
+/* Login Wrapper */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+/* Login Card */
+.login-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 25px rgba(0,0,0,0.15);
+    width: 350px;
+    text-align: center;
+    animation: fadeIn 0.8s ease;
+}
+
+h1 {
+    margin-bottom: 5px;
+    color: #e07a5f; /* warm food orange */
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: #8d8d8d;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #6b4f4f; /* brownish tone */
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: #e07a5f;
+    outline: none;
+    box-shadow: 0 0 4px rgba(224,122,95,0.5);
+}
+
+.btn {
+    background: linear-gradient(45deg, #e07a5f, #f2cc8f); /* orange to light gold */
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(45deg, #f2cc8f, #e07a5f);
+}
+
+.note {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: #6b4f4f;
+}
+
+.note a {
+    color: #e07a5f;
+    text-decoration: none;
+}
+
+.note a:hover {
+    text-decoration: underline;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

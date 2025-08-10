@@ -1,0 +1,11 @@
+<h1>Admin Dashboard</h1>
+<a href="{{ url_for('add_restaurant') }}">➕ Add Restaurant</a>
+<ul>
+{% for r in restaurants %}
+    <li>
+        <b>{{ r.name }}</b> - {{ r.description }}
+        <a href="{{ url_for('add_menu', restaurant_id=r.id) }}">Add Menu</a> |
+        <a href="{{ url_for('manage_restaurant', restaurant_id=r.id) }}">Manage</a>
+    </li>
+{% endfor %}
+</ul>

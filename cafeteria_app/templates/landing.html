@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafeteria Pre-Order</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">Cafeteria<span>App</span></div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1>Order Smarter. Eat Faster. 🍽️</h1>
+            <p>Skip queues, customize your meals, and track nutrition — all from your phone.</p>
+            <!-- Login button only in hero -->
+            <a href="{{ url_for('login') }}" class="btn big-login">Login</a>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section id="features">
+        <h2>Why You'll Love It</h2>
+        <div class="features-container">
+            <div class="feature-card">
+                <div class="icon">⚡</div>
+                <h3>Quick Ordering</h3>
+                <p>Order ahead and skip the cafeteria line.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🍱</div>
+                <h3>Customization</h3>
+                <p>Choose add-ons and tailor your meals to your taste.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">⏳</div>
+                <h3>Order Cutoff</h3>
+                <p>Place orders before cutoff to secure your meal.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">⭐</div>
+                <h3>Ratings & Reviews</h3>
+                <p>Share feedback to help improve menu quality.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📊</div>
+                <h3>Sales Dashboard</h3>
+                <p>Admins can view sales insights instantly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🥗</div>
+                <h3>Nutrition Info</h3>
+                <p>See calories, protein, and fat for every dish.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Cafeteria Pre-Order App | Designed with ❤️</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f7f7f7; margin: 0; padding: 0; }
+        .container { max-width: 900px; margin: auto; padding: 20px; background: white; margin-top: 20px; border-radius: 8px; }
+        h1 { color: #4caf50; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        table, th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        th { background: #f4f4f4; }
+        .btn { background: #4caf50; color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        .btn:hover { background: #45a049; }
+        .empty-msg { text-align: center; font-size: 18px; color: #777; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Your Cart</h1>
+    {% if cart_items %}
+    <!-- Update Cart Form -->
+    <form method="POST" action="{{ url_for('update_cart', username=username) }}">
+        <table>
+            <tr>
+                <th>Item</th>
+                <th>Price (₹)</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Remove</th>
+            </tr>
+            {% for item in cart_items %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.price }}</td>
+                <td>
+                    <input type="number" name="qty_{{ loop.index0 }}" value="{{ item.quantity }}" min="0" style="width:60px; text-align:center;">
+                </td>
+                <td>{{ item.price * item.quantity }}</td>
+                <td>
+                    <a href="{{ url_for('remove_cart_item', username=username, index=loop.index0) }}" style="color:red;">Remove</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <h3>Total: ₹{{ total }}</h3>
+        <button type="submit" class="btn">Update Cart</button>
+    </form>
+
+    <!-- Confirm Order Form -->
+    <form method="POST" action="{{ url_for('confirm_cart', username=username) }}" style="margin-top: 15px;">
+        <button type="submit" class="btn">Confirm Order</button>
+    </form>
+    {% else %}
+    <p class="empty-msg">Your cart is empty.</p>
+    {% endif %}
+</div>
+</body>
+</html>

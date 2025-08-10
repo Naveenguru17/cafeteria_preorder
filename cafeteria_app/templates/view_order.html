@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order #{{ order.order_id }} - {{ restaurant_name }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f7f7f7; margin: 0; padding: 0; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; margin-top: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #4caf50; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        table, th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        th { background: #f4f4f4; }
+        .status { font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Order #{{ order.order_id }}</h1>
+    <p><strong>Restaurant:</strong> {{ restaurant_name }}</p>
+    <p class="status">
+        Status: 
+        {% if order.status == "Pending" %}
+            <span style="color: orange;">Pending</span>
+        {% elif order.status == "Preparing" %}
+            <span style="color: #03a9f4;">Your order is being prepared</span>
+        {% elif order.status == "Ready" %}
+            <span style="color: green;">Your order is ready for pickup</span>
+        {% elif order.status == "Completed" %}
+            <span style="color: grey;">Order completed</span>
+        {% endif %}
+    </p>
+
+    <h2>Items</h2>
+    <table>
+        <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price (₹)</th>
+            <th>Total (₹)</th>
+        </tr>
+        {% for item in order.items_list %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.price }}</td>
+            <td>{{ item.price * item.quantity }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Total: ₹{{ order.total }}</h3>
+</div>
+</body>
+</html>

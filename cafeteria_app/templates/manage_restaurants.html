@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage {{ restaurant.name }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fafafa;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .section {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+        input, textarea, select {
+            padding: 6px;
+            margin: 5px;
+            width: 90%;
+        }
+        button {
+            padding: 8px 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #218838;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        th {
+            background: #f8f8f8;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Manage {{ restaurant.name }}</h1>
+<p><a href="{{ url_for('landing') }}">🏠 Home</a></p>
+
+<!-- Edit Restaurant Info -->
+<div class="section">
+    <h2>Edit Restaurant Info</h2>
+    <form method="POST">
+        <input type="hidden" name="action" value="edit_restaurant">
+        <label>Name:</label>
+        <input type="text" name="name" value="{{ restaurant.name }}" required><br>
+        <label>Description:</label>
+        <textarea name="description" required>{{ restaurant.description }}</textarea><br>
+        <label>Image URL:</label>
+        <input type="text" name="image" value="{{ restaurant.image }}"><br>
+        <button type="submit">Update Restaurant</button>
+    </form>
+</div>
+
+<!-- Edit Menu Items -->
+<div class="section">
+    <h2>Menu Items</h2>
+    {% for item in restaurant.menu %}
+    <form method="POST">
+        <input type="hidden" name="action" value="edit_menu">
+        <input type="hidden" name="menu_id" value="{{ item.id }}">
+        <label>Name:</label>
+        <input type="text" name="item_name" value="{{ item.name }}" required>
+        <label>Price:</label>
+        <input type="number" step="0.01" name="price" value="{{ item.price }}" required>
+        <label>Calories:</label>
+        <input type="number" name="calories" value="{{ item.calories }}">
+        <label>Nutrition Info:</label>
+        <input type="text" name="nutrition" value="{{ item.nutrition }}">
+        <label>Cutoff Time:</label>
+        <input type="time" name="cutoff_time" value="{{ item.cutoff_time }}">
+        <button type="submit">Update Item</button>
+    </form>
+    <hr>
+    {% endfor %}
+</div>
+
+<!-- Add Menu Item -->
+<div class="section">
+    <h2>Add New Menu Item</h2>
+    <form method="POST" action="{{ url_for('add_menu_item', restaurant_id=restaurant.id, username=username) }}">
+        <label>Name:</label>
+        <input type="text" name="name" required>
+        <label>Price:</label>
+        <input type="number" step="0.01" name="price" required>
+        <label>Calories:</label>
+        <input type="number" name="calories">
+        <label>Nutrition Info:</label>
+        <input type="text" name="nutrition">
+        <label>Cutoff Time:</label>
+        <input type="time" name="cutoff_time">
+        <button type="submit">Add Item</button>
+    </form>
+</div>
+
+<!-- Orders -->
+<div class="section">
+    <h2>Orders</h2>
+    {% if orders %}
+    <table>
+        <tr>
+            <th>Order ID</th>
+            <th>User</th>
+            <th>Items</th>
+            <th>Status</th>
+            <th>Update</th>
+        </tr>
+        {% for o in orders %}
+        <tr>
+            <td>{{ o.order_id }}</td>
+            <td>{{ o.user }}</td>
+            <td>
+                {% for item in o.items %}
+                    {{ item.name }} (x{{ item.quantity }})<br>
+                {% endfor %}
+            </td>
+            <td>{{ o.status }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('update_order_status', restaurant_id=restaurant.id, order_id=o.order_id, username=username) }}">
+                    <select name="status">
+                        <option value="Pending" {% if o.status == 'Pending' %}selected{% endif %}>Pending</option>
+                        <option value="Preparing" {% if o.status == 'Preparing' %}selected{% endif %}>Preparing</option>
+                        <option value="Ready" {% if o.status == 'Ready' %}selected{% endif %}>Ready</option>
+                        <option value="Completed" {% if o.status == 'Completed' %}selected{% endif %}>Completed</option>
+                    </select>
+                    <button type="submit">Update</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No orders yet.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>

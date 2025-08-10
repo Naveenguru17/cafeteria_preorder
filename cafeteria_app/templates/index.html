@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cafeteria Pre-Order</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <h1>Menu</h1>
+    {% for cafe in menu %}
+        <h2>{{ cafe.name }} - {{ cafe.location }}</h2>
+        {% for category, items in cafe.menu.items() %}
+            <h3>{{ category }}</h3>
+            <ul>
+            {% for item in items %}
+                {% if item.available %}
+                    <li>
+                        {{ item.name }} - ₹{{ item.price }}
+                        ({{ item.nutrients.calories }} kcal, {{ item.nutrients.protein }}g protein)
+                        <a href="{{ url_for('customize_order', cafe=cafe.name, category=category, item=item.name) }}">Order</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+            </ul>
+        {% endfor %}
+    {% endfor %}
+</body>
+</html>
